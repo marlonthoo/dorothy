@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOROTHY</title>
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #05070d, #000000);
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+  color: #eaeaff;
+}
+
+/* CONTAINER */
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* DOROTHY IMAGE */
+#dorothy {
+  width: 260px;
+  max-width: 70vw;
+  transition: opacity 0.3s ease;
+  filter: drop-shadow(0 0 40px rgba(120,140,255,0.4));
+}
+
+/* BUTTONS */
+.controls {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  padding: 14px 22px;
+  border-radius: 30px;
+  background: rgba(120,140,255,0.15);
+  border: 1px solid rgba(160,180,255,0.3);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: rgba(160,180,255,0.35);
+  transform: scale(1.05);
+}
+
+/* TEXT */
+.message {
+  position: absolute;
+  bottom: 130px;
+  text-align: center;
+  font-size: 16px;
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <img id="dorothy" src="frame1.jpg" alt="Dorothy">
+
+  <div class="message" id="message">
+    I'm here. You don't have to rush.
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="setMood('calm')">Breathe</button>
+    <button class="btn" onclick="setMood('listen')">Listen</button>
+    <button class="btn" onclick="setMood('care')">Care</button>
+  </div>
+
+</div>
+
+<script>
+const frames = [
+  "frame1.jpg",
+  "frame2.jpg",
+  "frame3.jpg"
+];
+
+let frame = 0;
+let mood = "calm";
+const img = document.getElementById("dorothy");
+const text = document.getElementById("message");
+
+function play() {
+  img.src = frames[frame];
+  frame = (frame + 1) % frames.length;
+
+  let delay = 700;
+  if (mood === "calm") delay = 900;
+  if (mood === "listen") delay = 600;
+  if (mood === "care") delay = 1200;
+
+  setTimeout(play, delay);
+}
+
+function setMood(m) {
+  mood = m;
+  if (m === "calm") text.innerText = "Just breathe. I'm here.";
+  if (m === "listen") text.innerText = "I'm listening. Take your time.";
+  if (m === "care") text.innerText = "You don't have to hold everything alone.";
+}
+
+play();
+</script>
+
+</body>
+</html>
